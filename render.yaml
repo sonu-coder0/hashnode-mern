@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: hashnode-api
+    runtime: node
+    rootDir: hashnode-server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false          # paste the MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true  # Render generates a strong secret
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_ORIGIN
+        sync: false          # deployed client origin, e.g. https://hashnode-mern.netlify.app

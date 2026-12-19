@@ -142,6 +142,32 @@ screenshots/        feed, post, dashboard, editor, mobile
 
 ---
 
+## Deployment
+
+The API and the client deploy independently. Blueprint files for the common
+free tiers are included.
+
+### API - Render (or Railway)
+
+`render.yaml` at the repo root defines the web service.
+
+1. Create a MongoDB Atlas M0 cluster and copy its connection string.
+2. On Render: **New > Blueprint**, pick this repository, then fill in
+   `MONGODB_URI` and `CLIENT_ORIGIN` (the deployed client origin).
+   `JWT_SECRET` is generated automatically, and `NODE_ENV=production`.
+3. Deploy and check `GET /api/health` on the Render URL.
+
+### Client - Netlify (or Vercel)
+
+`netlify.toml` at the repo root builds `hashnode-client` and adds the
+single-page-application fallback, so `/post/:slug` works on a hard refresh.
+
+1. Netlify: **Add new site > Import an existing project**, pick this repository.
+2. Set `VITE_API_URL=https://<api-host>/api`.
+3. Deploy, then set the API's `CLIENT_ORIGIN` to the resulting Netlify origin.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Fix |
